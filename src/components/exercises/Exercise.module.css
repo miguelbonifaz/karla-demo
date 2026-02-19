@@ -1,0 +1,750 @@
+/* ── Shared Exercise Layout ──────────── */
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Learning ── Passage ────────────── */
+.passage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+}
+
+.passageLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+
+.passageTitle {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.passageBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* ── Learning ── Questions ───────────── */
+.questionsLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.question {}
+
+.questionText {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.questionNum {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.option:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--accent-l);
+}
+
+.option.selected {
+  border-color: var(--accent-l);
+  background: var(--warm-bg);
+}
+
+.option.correct {
+  border-color: var(--success-clr);
+  background: var(--success-bg);
+  color: var(--success-clr);
+}
+
+.option.wrong {
+  border-color: var(--error-clr);
+  background: var(--error-bg);
+  color: var(--error-clr);
+}
+
+.optionLetter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--faint);
+  min-width: 16px;
+}
+
+/* ── Shared Buttons ─────────────────── */
+.submitBtn {
+  align-self: flex-start;
+  padding: 10px 28px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+
+.submitBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.submitBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.retryBtn {
+  padding: 9px 22px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.retryBtn:hover {
+  border-color: var(--accent-l);
+  background: var(--hover-bg);
+}
+
+/* ── Result ─────────────────────────── */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.scoreSub {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ── Writing ─────────────────────────── */
+.promptCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+}
+
+.promptMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.level {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-l);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.promptLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-family: var(--font-mono);
+}
+
+.promptText {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.tips {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.tipsLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+
+.tips ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tips li {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  padding-left: 14px;
+  position: relative;
+}
+
+.tips li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+
+.writeArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.textareaWrap {
+  position: relative;
+}
+
+.textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.textarea::placeholder { color: var(--faint); }
+.textarea:focus { border-color: var(--accent-l); }
+
+.wordCount {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  transition: color 0.2s;
+}
+
+.wordCount.inRange { color: var(--success-clr); }
+.checkMark { font-size: 0.75rem; }
+
+.writingResult {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.submittedText {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.submittedLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.submittedBody {
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.writingFeedback {
+  padding: 20px 24px;
+  background: var(--warm-bg);
+  border: 1px solid var(--accent-l);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedbackTitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.feedbackSub {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ── Speaking ─────────────────────────── */
+.phonemeNav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.phonemeTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.phonemeTab:hover {
+  background: var(--hover-bg);
+  border-color: var(--accent-l);
+}
+
+.phonemeTab.activeTab {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.phonemeTab.activeTab .ipaLarge,
+.phonemeTab.activeTab .phonemeName {
+  color: #fff;
+}
+
+.ipaLarge {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.phonemeName {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.phonemeCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.phonemeHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.ipaDisplay {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.phonemeTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.phonemeDesc {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.tipBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--warm-bg);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.tipIcon {
+  color: var(--accent);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wordsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .wordsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.wordCard {
+  padding: 14px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.wordText {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.wordPhonetic {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+}
+
+.speakPrompt {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--faint);
+  font-style: italic;
+  text-align: center;
+  padding-top: 4px;
+}
+
+/* ── Vocabulary ──────────────────────── */
+.vocabProgress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vocabCount {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+.progressBar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D Flip Card */
+.flipScene {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flipCard {
+  position: relative;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipCard.flipped { transform: rotateY(180deg); }
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.flipBack {
+  transform: rotateY(180deg);
+  background: var(--warm-bg);
+  border-color: var(--accent-l);
+  text-align: left;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.flipHint {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-family: var(--font-mono);
+}
+
+.flashWord {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.flashPhonetic {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.flashType {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 3px 8px;
+  border: 1px solid var(--accent-l);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.flashDef {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.flashExample {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.synonyms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.synonym {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 2px 8px;
+  border: 1px solid var(--accent-l);
+  border-radius: 4px;
+  background: rgba(196, 168, 130, 0.1);
+  font-family: var(--font-mono);
+}
+
+.vocabActions {
+  display: flex;
+  gap: 12px;
+  animation: fadeUp 0.3s ease both;
+}
+
+.vocabBtn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.vocabBtn.unsure {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.vocabBtn.unsure:hover {
+  border-color: var(--accent-l);
+  color: var(--ink);
+}
+
+.vocabBtn.confident {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+}
+
+.vocabBtn.confident:hover { opacity: 0.85; }
+
+.vocabDone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  gap: 8px;
+}
+
+.doneNumber {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.doneLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+
+.doneSub {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 280px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
