@@ -59,7 +59,8 @@
   gap: 24px;
 }
 
-.question {}
+.question {
+}
 
 .questionText {
   font-size: 0.9rem;
@@ -94,7 +95,9 @@
   font-weight: 400;
   color: var(--ink);
   text-align: left;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
   cursor: pointer;
 }
 
@@ -160,7 +163,9 @@
   font-size: 0.82rem;
   font-weight: 400;
   letter-spacing: 0.04em;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .retryBtn:hover {
@@ -270,7 +275,7 @@
 }
 
 .tips li::before {
-  content: '—';
+  content: "—";
   position: absolute;
   left: 0;
   color: var(--faint);
@@ -302,8 +307,12 @@
   outline: none;
 }
 
-.textarea::placeholder { color: var(--faint); }
-.textarea:focus { border-color: var(--accent-l); }
+.textarea::placeholder {
+  color: var(--faint);
+}
+.textarea:focus {
+  border-color: var(--accent-l);
+}
 
 .wordCount {
   position: absolute;
@@ -316,8 +325,12 @@
   transition: color 0.2s;
 }
 
-.wordCount.inRange { color: var(--success-clr); }
-.checkMark { font-size: 0.75rem; }
+.wordCount.inRange {
+  color: var(--success-clr);
+}
+.checkMark {
+  font-size: 0.75rem;
+}
 
 .writingResult {
   display: flex;
@@ -390,7 +403,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .phonemeTab:hover {
@@ -490,7 +505,9 @@
 }
 
 @media (max-width: 560px) {
-  .wordsGrid { grid-template-columns: repeat(2, 1fr); }
+  .wordsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .wordCard {
@@ -570,7 +587,9 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.flipCard.flipped { transform: rotateY(180deg); }
+.flipCard.flipped {
+  transform: rotateY(180deg);
+}
 
 .flipFront,
 .flipBack {
@@ -687,7 +706,10 @@
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+  transition:
+    opacity 0.2s,
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .vocabBtn.unsure {
@@ -707,7 +729,9 @@
   color: #fff;
 }
 
-.vocabBtn.confident:hover { opacity: 0.85; }
+.vocabBtn.confident:hover {
+  opacity: 0.85;
+}
 
 .vocabDone {
   display: flex;

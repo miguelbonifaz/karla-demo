@@ -1,49 +1,50 @@
-import { useState } from 'react'
-import styles from './Exercise.module.css'
+import { useState } from "react";
+import styles from "./Exercise.module.css";
 
 const phonemes = [
   {
-    sound: '/θ/',
-    name: 'Voiceless TH',
-    description: 'Tongue lightly between teeth. Air flows through. No vibration.',
+    sound: "/θ/",
+    name: "Voiceless TH",
+    description:
+      "Tongue lightly between teeth. Air flows through. No vibration.",
     examples: [
-      { word: 'think', phonetic: '/θɪŋk/' },
-      { word: 'three', phonetic: '/θriː/' },
-      { word: 'through', phonetic: '/θruː/' },
-      { word: 'mouth', phonetic: '/maʊθ/' },
+      { word: "think", phonetic: "/θɪŋk/" },
+      { word: "three", phonetic: "/θriː/" },
+      { word: "through", phonetic: "/θruː/" },
+      { word: "mouth", phonetic: "/maʊθ/" },
     ],
-    tip: 'Place the tip of your tongue against your upper teeth and blow air gently.',
+    tip: "Place the tip of your tongue against your upper teeth and blow air gently.",
   },
   {
-    sound: '/ð/',
-    name: 'Voiced TH',
-    description: 'Same position, but now vibrate your vocal cords.',
+    sound: "/ð/",
+    name: "Voiced TH",
+    description: "Same position, but now vibrate your vocal cords.",
     examples: [
-      { word: 'this', phonetic: '/ðɪs/' },
-      { word: 'there', phonetic: '/ðɛr/' },
-      { word: 'breathe', phonetic: '/briːð/' },
-      { word: 'mother', phonetic: '/ˈmʌðər/' },
+      { word: "this", phonetic: "/ðɪs/" },
+      { word: "there", phonetic: "/ðɛr/" },
+      { word: "breathe", phonetic: "/briːð/" },
+      { word: "mother", phonetic: "/ˈmʌðər/" },
     ],
-    tip: 'Touch your throat — you should feel vibration when making this sound.',
+    tip: "Touch your throat — you should feel vibration when making this sound.",
   },
   {
-    sound: '/æ/',
-    name: 'Flat A',
-    description: 'Open mouth wide, tongue low and flat. Short, sharp sound.',
+    sound: "/æ/",
+    name: "Flat A",
+    description: "Open mouth wide, tongue low and flat. Short, sharp sound.",
     examples: [
-      { word: 'cat', phonetic: '/kæt/' },
-      { word: 'bad', phonetic: '/bæd/' },
-      { word: 'map', phonetic: '/mæp/' },
-      { word: 'apple', phonetic: '/ˈæpəl/' },
+      { word: "cat", phonetic: "/kæt/" },
+      { word: "bad", phonetic: "/bæd/" },
+      { word: "map", phonetic: "/mæp/" },
+      { word: "apple", phonetic: "/ˈæpəl/" },
     ],
     tip: 'Think of the sound you make when a doctor asks you to say "ahh" — but shorter.',
   },
-]
+];
 
 export default function SpeakingExercise() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(0);
 
-  const ph = phonemes[active]
+  const ph = phonemes[active];
 
   return (
     <div className={styles.exercise}>
@@ -51,7 +52,7 @@ export default function SpeakingExercise() {
         {phonemes.map((p, i) => (
           <button
             key={i}
-            className={`${styles.phonemeTab} ${i === active ? styles.activeTab : ''}`}
+            className={`${styles.phonemeTab} ${i === active ? styles.activeTab : ""}`}
             onClick={() => setActive(i)}
           >
             <span className={styles.ipaLarge}>{p.sound}</span>
@@ -88,5 +89,5 @@ export default function SpeakingExercise() {
         </p>
       </div>
     </div>
-  )
+  );
 }

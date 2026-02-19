@@ -1,52 +1,59 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 /* ── Dark theme (default) ──────────── */
-:root, [data-theme="dark"] {
-  --bg:          #0F0F0F;
-  --surface:     #1A1A1A;
-  --surface2:    #242424;
-  --ink:         #F5F0EB;
-  --muted:       #8A8580;
-  --faint:       #444444;
-  --accent:      #E8553A;
-  --accent-l:    #F4845F;
-  --border:      #2A2A2A;
-  --hover-bg:    #242424;
-  --warm-bg:     #2A1F14;
-  --success-bg:  #0F2410;
-  --success-clr: #4ADE80;
-  --error-bg:    #2A0F0F;
-  --error-clr:   #f08080;
+:root,
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface2: #242424;
+  --ink: #f5f0eb;
+  --muted: #8a8580;
+  --faint: #444444;
+  --accent: #e8553a;
+  --accent-l: #f4845f;
+  --border: #2a2a2a;
+  --hover-bg: #242424;
+  --warm-bg: #2a1f14;
+  --success-bg: #0f2410;
+  --success-clr: #4ade80;
+  --error-bg: #2a0f0f;
+  --error-clr: #f08080;
 
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body:    'Inter', system-ui, sans-serif;
-  --font-mono:    'DM Mono', monospace;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", monospace;
 }
 
 /* ── Light theme ───────────────────── */
 [data-theme="light"] {
-  --bg:          #F5F2EE;
-  --surface:     #FFFFFF;
-  --surface2:    #F0ECE7;
-  --ink:         #1A1714;
-  --muted:       #8C8580;
-  --faint:       #B0ABA4;
-  --accent:      #D94420;
-  --accent-l:    #C4A882;
-  --border:      #E5E0DA;
-  --hover-bg:    #F0ECE7;
-  --warm-bg:     #F5EDE0;
-  --success-bg:  #EEF6EE;
-  --success-clr: #16A34A;
-  --error-bg:    #FDF0F0;
-  --error-clr:   #C47A7A;
+  --bg: #f5f2ee;
+  --surface: #ffffff;
+  --surface2: #f0ece7;
+  --ink: #1a1714;
+  --muted: #8c8580;
+  --faint: #b0aba4;
+  --accent: #d94420;
+  --accent-l: #c4a882;
+  --border: #e5e0da;
+  --hover-bg: #f0ece7;
+  --warm-bg: #f5ede0;
+  --success-bg: #eef6ee;
+  --success-clr: #16a34a;
+  --error-bg: #fdf0f0;
+  --error-clr: #c47a7a;
 }
 
-html, body, #root { height: 100%; }
+html,
+body,
+#root {
+  height: 100%;
+}
 
 body {
   background-color: var(--bg);
@@ -57,13 +64,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button { font-family: var(--font-body); cursor: pointer; }
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
