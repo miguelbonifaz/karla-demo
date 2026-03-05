@@ -826,3 +826,337 @@
   line-height: 1.55;
   margin-bottom: 20px;
 }
+
+/* ── Grammar ─────────────────────────── */
+.inlineOptions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+.chipOption {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.chipOption:hover {
+  border-color: var(--accent-l);
+  color: var(--ink);
+}
+
+.chipSelected {
+  border-color: var(--accent);
+  background: var(--warm-bg);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.correctionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: default;
+}
+
+.correctionWords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: baseline;
+  flex: 1;
+}
+
+.correctionWord {
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.correctionWord:hover {
+  background: var(--hover-bg);
+  color: var(--accent);
+}
+
+.correctionEdited {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.correctionStrike {
+  text-decoration: line-through;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.correctionNew {
+  color: var(--accent);
+  font-weight: 500;
+  background: var(--warm-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.correctionInput {
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  outline: none;
+  padding: 1px 4px;
+  min-width: 60px;
+}
+
+.reorderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.reorderMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clearBtn {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.clearBtn:hover {
+  color: var(--muted);
+}
+
+.reorderAnswer {
+  min-height: 38px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.reorderPlaceholder {
+  color: var(--faint);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+
+.reorderChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface2);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.chip:hover:not(.chipUsed) {
+  border-color: var(--accent-l);
+  background: var(--hover-bg);
+}
+
+.chipUsed {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ── Listening ───────────────────────── */
+.playerCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.playerTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.playerDesc {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.playerControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.playBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.playBtn:hover {
+  opacity: 0.85;
+}
+
+.playerTrack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.seekBar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: height 0.15s ease;
+}
+
+.seekBar:hover {
+  height: 10px;
+}
+
+.seekBar .progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+.playerTimes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--faint);
+  font-family: var(--font-mono);
+}
+
+.skipBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+.skipBtn:hover {
+  border-color: var(--accent-l);
+  color: var(--ink);
+}
+
+.skipIcon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.skipIconFwd {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.skipLabel {
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+  padding: 0 2px;
+}
+
+.waveBar {
+  flex: 1;
+  border-radius: 2px;
+  min-width: 2px;
+}
+
+.listenAgainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.listenResult {
+  gap: 16px;
+}
+
+.transcriptToggle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transcriptBox {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  animation: fadeUp 0.3s ease both;
+}

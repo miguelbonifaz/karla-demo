@@ -278,7 +278,7 @@ export default function SpeakingExercise() {
               <p style={{ fontFamily: "var(--font-mono)", fontSize: "1.4rem", fontWeight: 700, color: result.passed ? "var(--success-clr)" : "var(--error-clr)", margin: 0, lineHeight: 1 }}>
                 {result.similarity}%
               </p>
-              <p style={{ fontSize: "0.62rem", color: "var(--faint)", fontFamily: "var(--font-mono)", letterSpacing: "0.08em", margin: "3px 0 0" }}>MATCH</p>
+              <p style={{ fontSize: "0.62rem", color: result.passed ? "var(--success-clr)" : "var(--error-clr)", fontFamily: "var(--font-mono)", letterSpacing: "0.08em", margin: "3px 0 0", opacity: 0.7 }}>MATCH</p>
             </div>
           </div>
 

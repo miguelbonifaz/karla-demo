@@ -4,6 +4,8 @@ import WritingExercise from "./components/exercises/WritingExercise";
 import SpeakingExercise from "./components/exercises/SpeakingExercise";
 import VocabularyExercise from "./components/exercises/VocabularyExercise";
 import LearningExercise from "./components/exercises/LearningExercise";
+import ListeningExercise from "./components/exercises/ListeningExercise";
+import GrammarExercise from "./components/exercises/GrammarExercise";
 
 /* ── Data ───────────────────────────────── */
 const menuItems = [
@@ -18,11 +20,11 @@ const menuItems = [
 
 const exerciseComponents = {
   writing: WritingExercise,
-  listening: LearningExercise,
+  listening: ListeningExercise,
   speaking: SpeakingExercise,
   vocabulary: VocabularyExercise,
   reading: LearningExercise,
-  grammar: LearningExercise,
+  grammar: GrammarExercise,
 };
 
 const exerciseMeta = {
