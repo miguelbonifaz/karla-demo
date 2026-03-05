@@ -101,7 +101,7 @@ export default function WritingExercise() {
 
   return (
     <div className={styles.exercise}>
-      <SegmentedProgress current={currentIndex} total={total} />
+      <SegmentedProgress current={submitted ? currentIndex + 1 : currentIndex} total={total} />
 
       {/* Prompt card */}
       <div className={styles.promptCard}>

@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import styles from "./Exercise.module.css";
+import SegmentedProgress from "./SegmentedProgress";
 
 const sentences = [
   {
@@ -125,27 +126,7 @@ export default function SpeakingExercise() {
   return (
     <div className={styles.exercise}>
 
-      {/* ── Progress ── */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        {sentences.map((s, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{
-              height: 3,
-              width: 40,
-              borderRadius: 2,
-              background: passed.has(i)
-                ? "var(--success-clr)"
-                : i === currentIdx
-                  ? "var(--accent)"
-                  : "var(--border)",
-              transition: "background 0.3s ease",
-            }} />
-          </div>
-        ))}
-        <span style={{ fontSize: "0.68rem", color: "var(--faint)", fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}>
-          {currentIdx + 1} / {sentences.length}
-        </span>
-      </div>
+      <SegmentedProgress current={state === "result" && result?.passed ? currentIdx + 1 : currentIdx} total={sentences.length} />
 
       {/* ── Sentence card ── */}
       <div style={css.sentenceCard}>

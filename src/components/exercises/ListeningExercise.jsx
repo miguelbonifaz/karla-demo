@@ -461,7 +461,7 @@ export default function ListeningExercise() {
 
   return (
     <div className={styles.exercise}>
-      <SegmentedProgress current={currentIndex} total={total} />
+      <SegmentedProgress current={phase === "results" ? currentIndex + 1 : currentIndex} total={total} />
 
       {phase === "listen" && (
         <AudioPlayer key={track.id} track={track} onReady={handleReady} />

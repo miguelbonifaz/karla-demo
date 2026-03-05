@@ -223,7 +223,7 @@ export default function VocabularyExercise() {
 
   return (
     <div className={styles.exercise}>
-      <SegmentedProgress current={index} total={cards.length} />
+      <SegmentedProgress current={flipped ? index + 1 : index} total={cards.length} />
 
       <div className={styles.flipScene} onClick={flip}>
         <div className={`${styles.flipCard} ${flipped ? styles.flipped : ""}`}>

@@ -373,7 +373,7 @@ export default function GrammarExercise() {
 
   return (
     <div className={styles.exercise}>
-      <SegmentedProgress current={currentIndex} total={total} />
+      <SegmentedProgress current={userAnswers ? currentIndex + 1 : currentIndex} total={total} />
 
       {userAnswers ? (
         <Results
