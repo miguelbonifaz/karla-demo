@@ -1,181 +1,73 @@
 import { useState, useEffect } from "react";
-import LearningExercise from "./components/exercises/LearningExercise";
+import { LayoutDashboard, PenLine, Headphones, Mic, BookOpen, BookText, LetterText } from "lucide-react";
 import WritingExercise from "./components/exercises/WritingExercise";
 import SpeakingExercise from "./components/exercises/SpeakingExercise";
 import VocabularyExercise from "./components/exercises/VocabularyExercise";
+import LearningExercise from "./components/exercises/LearningExercise";
 
 /* ── Data ───────────────────────────────── */
-const skillData = [
-  { label: "Reading", value: 78, icon: "◎" },
-  { label: "Writing", value: 62, icon: "✍" },
-  { label: "Speaking", value: 45, icon: "○" },
-  { label: "Vocabulary", value: 84, icon: "◇" },
-];
-
-const weeklyData = [
-  { day: "Mon", minutes: 45 },
-  { day: "Tue", minutes: 30 },
-  { day: "Wed", minutes: 60 },
-  { day: "Thu", minutes: 25 },
-  { day: "Fri", minutes: 50 },
-  { day: "Sat", minutes: 75 },
-  { day: "Sun", minutes: 40 },
-];
-
-const recentSessions = [
-  {
-    title: "The Art of Slow Travel",
-    type: "Learning",
-    score: 92,
-    time: "12 min",
-    date: "Today",
-  },
-  {
-    title: "Opinion Essay",
-    type: "Writing",
-    score: 78,
-    time: "18 min",
-    date: "Today",
-  },
-  {
-    title: "TH Sounds (/θ/ /ð/)",
-    type: "Speaking",
-    score: 85,
-    time: "10 min",
-    date: "Yesterday",
-  },
-  {
-    title: "Advanced Vocab Set 3",
-    type: "Vocabulary",
-    score: 80,
-    time: "8 min",
-    date: "Yesterday",
-  },
-  {
-    title: "Business Writing",
-    type: "Writing",
-    score: 70,
-    time: "20 min",
-    date: "2 days ago",
-  },
-];
-
 const menuItems = [
-  { id: "dashboard", label: "Dashboard", icon: "◈" },
-  { id: "learning", label: "Learning", icon: "◎" },
-  { id: "writing", label: "Writing", icon: "✍" },
-  { id: "speaking", label: "Speaking", icon: "○" },
-  { id: "vocabulary", label: "Vocabulary", icon: "◇" },
+  { id: "dashboard", label: "Dashboard", Icon: LayoutDashboard, group: null },
+  { id: "writing", label: "Writing", Icon: PenLine, group: "skills" },
+  { id: "listening", label: "Listening", Icon: Headphones, group: "skills" },
+  { id: "speaking", label: "Speaking", Icon: Mic, group: "skills" },
+  { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, group: "skills" },
+  { id: "reading", label: "Reading", Icon: BookText, group: "skills" },
+  { id: "grammar", label: "Grammar", Icon: LetterText, group: "skills" },
 ];
 
 const exerciseComponents = {
-  learning: LearningExercise,
   writing: WritingExercise,
+  listening: LearningExercise,
   speaking: SpeakingExercise,
   vocabulary: VocabularyExercise,
+  reading: LearningExercise,
+  grammar: LearningExercise,
 };
 
 const exerciseMeta = {
-  learning: { subtitle: "Reading & Comprehension" },
   writing: { subtitle: "Composition & Expression" },
-  speaking: { subtitle: "Pronunciation & Phonetics" },
+  listening: { subtitle: "Audio Comprehension" },
+  speaking: { subtitle: "Pronunciation & Fluency" },
   vocabulary: { subtitle: "Words & Meanings" },
+  reading: { subtitle: "Reading & Comprehension" },
+  grammar: { subtitle: "Structure & Rules" },
 };
 
+/* ── Weekly skill plan data ─────────────── */
+const weekSkills = [
+  { id: "writing", label: "Writing", Icon: PenLine, exercises: 4, done: 4, score: 82, type: "Free Write · Paragraph" },
+  { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 2, score: 91, type: "Listen & Answer" },
+  { id: "speaking", label: "Speaking", Icon: Mic, exercises: 2, done: 1, score: 76, type: "Read Aloud" },
+  { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 4, done: 0, score: null, type: "Flashcard" },
+  { id: "reading", label: "Reading", Icon: BookText, exercises: 2, done: 0, score: null, type: "Read & Comprehend" },
+  { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 6, done: 0, score: null, type: "Correction · Fill in the Blank" },
+];
+
+const recentSessions = [
+  { title: "Opinion Essay: Technology", skill: "Writing", score: 88, time: "18 min", date: "Today" },
+  { title: "Free Write: My Hometown", skill: "Writing", score: 76, time: "12 min", date: "Today" },
+  { title: "Business Podcast — Ep. 4", skill: "Listening", score: 91, time: "10 min", date: "Today" },
+  { title: "TH Sounds (/θ/ /ð/)", skill: "Speaking", score: 76, time: "8 min", date: "Yesterday" },
+  { title: "Travel Vocabulary Set 3", skill: "Vocabulary", score: 84, time: "6 min", date: "Yesterday" },
+];
+
 /* ── Sub-components ─────────────────────── */
-function CircularProgress({
-  value,
-  size = 100,
-  strokeWidth = 7,
-  color,
-  trackColor,
-  children,
-}) {
+function CircularProgress({ value, size = 80, strokeWidth = 6, color, trackColor, children }) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (value / 100) * circumference;
   return (
-    <div style={{ position: "relative", width: size, height: size }}>
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0 }}>
       <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={trackColor}
-          strokeWidth={strokeWidth}
-        />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={color}
-          strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          style={{
-            transition: "stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
-          }}
-        />
+        <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke={trackColor} strokeWidth={strokeWidth} />
+        <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke={color} strokeWidth={strokeWidth}
+          strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round"
+          style={{ transition: "stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)" }} />
       </svg>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-        }}
-      >
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
         {children}
       </div>
-    </div>
-  );
-}
-
-function MiniBar({ data, accent, surface2, border, textDim }) {
-  const max = Math.max(...data.map((d) => d.minutes));
-  return (
-    <div
-      style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 72 }}
-    >
-      {data.map((d, i) => (
-        <div
-          key={i}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 4,
-            flex: 1,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 28,
-              height: `${(d.minutes / max) * 52}px`,
-              background: d.day === "Sat" ? accent : surface2,
-              borderRadius: 4,
-              border: `1px solid ${border}`,
-              transition: "height 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
-              transitionDelay: `${i * 0.05}s`,
-            }}
-          />
-          <span
-            style={{
-              fontSize: 10,
-              color: textDim,
-              fontFamily: "var(--font-mono)",
-            }}
-          >
-            {d.day}
-          </span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -221,372 +113,264 @@ function ThemeToggle({ isDark, onToggle, t }) {
 }
 
 /* ── Dashboard panel ────────────────────── */
-function DashboardPanel({ t, isMobile }) {
-  const totalMinutes = weeklyData.reduce((a, b) => a + b.minutes, 0);
-  const avgScore = Math.round(
-    skillData.reduce((a, b) => a + b.value, 0) / skillData.length,
-  );
-  const streak = 15;
-
-  const statsCols = isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)";
-  const midCols = isMobile ? "1fr" : "1fr 1fr";
+function DashboardPanel({ t, isMobile, onNavigate }) {
   const tr = "background 0.4s ease, color 0.4s ease, border-color 0.4s ease";
+  const totalExercises = weekSkills.reduce((a, b) => a + b.exercises, 0);
+  const doneExercises = weekSkills.reduce((a, b) => a + b.done, 0);
+  const weekProgress = Math.round((doneExercises / totalExercises) * 100);
 
-  const card = (children, delay = 0, accent = false) => ({
-    padding: isMobile ? "16px" : "20px 22px",
-    background: accent
-      ? `linear-gradient(135deg, ${t.accent}18, ${t.accent}08)`
-      : t.surface,
-    border: `1px solid ${accent ? t.accent + "40" : t.border}`,
+  // Semanas del curso: 12 total, van por semana 4
+  const totalWeeks = 12;
+  const currentWeek = 4;
+  const courseProgress = Math.round((currentWeek / totalWeeks) * 100);
+
+  const scoreColor = (score) =>
+    score >= 85 ? t.scoreGreen : score >= 70 ? t.accent : t.scoreYellow;
+
+  const skillStatusColor = (s) => {
+    if (s.done === s.exercises) return t.scoreGreen;
+    if (s.done > 0) return t.accent;
+    return t.textDim;
+  };
+
+  const card = {
+    background: t.surface,
+    border: `1px solid ${t.border}`,
     borderRadius: 12,
     transition: tr,
-    animation: "fadeUp 0.5s ease forwards",
-    animationDelay: `${delay}s`,
-    opacity: 0,
     boxShadow: t.shadow,
-  });
+  };
+
+  const label = {
+    fontSize: 10,
+    color: t.textDim,
+    fontFamily: "var(--font-mono)",
+    letterSpacing: "0.1em",
+  };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: isMobile ? 14 : 20,
-      }}
-    >
-      {/* ── Stats row ── */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: statsCols,
-          gap: isMobile ? 10 : 14,
-        }}
-      >
+    <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? 14 : 18 }}>
+
+      {/* ── Row 1: Stats ── */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "repeat(2,1fr)" : "repeat(4,1fr)",
+        gap: isMobile ? 10 : 14,
+      }}>
         {[
-          { label: "Study Time", value: `${totalMinutes}m`, sub: "this week" },
-          { label: "Avg. Score", value: `${avgScore}%`, sub: "across skills" },
-          { label: "Words Learned", value: "1,247", sub: "total" },
-          {
-            label: "Streak",
-            value: `${streak}d`,
-            sub: "current",
-            accent: true,
-          },
+          { label: "Current Level", value: "B1", sub: "Intermediate" },
+          { label: "Week Progress", value: `${doneExercises}/${totalExercises}`, sub: "exercises done" },
+          { label: "Course", value: `Wk ${currentWeek}`, sub: `of ${totalWeeks} weeks` },
+          { label: "Streak", value: "15d", sub: "keep it up!", accent: true },
         ].map((s, i) => (
-          <div key={i} style={card(null, i * 0.07, s.accent)}>
-            <div
-              style={{
-                fontSize: 10,
-                color: t.textDim,
-                fontFamily: "var(--font-mono)",
-                letterSpacing: "0.1em",
-                marginBottom: 6,
-              }}
-            >
-              {s.label.toUpperCase()}
-            </div>
-            <div
-              style={{
-                fontSize: isMobile ? 22 : 26,
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                lineHeight: 1,
-                color: s.accent ? t.accent : t.text,
-              }}
-            >
+          <div key={i} style={{
+            ...card,
+            padding: isMobile ? "14px 16px" : "18px 20px",
+            animation: "fadeUp 0.5s ease forwards",
+            animationDelay: `${i * 0.06}s`,
+            opacity: 0,
+            background: s.accent ? `linear-gradient(135deg, ${t.accent}18, ${t.accent}06)` : t.surface,
+            border: `1px solid ${s.accent ? t.accent + "40" : t.border}`,
+          }}>
+            <div style={{ ...label, marginBottom: 6 }}>{s.label.toUpperCase()}</div>
+            <div style={{ fontSize: isMobile ? 22 : 26, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1, color: s.accent ? t.accent : t.text }}>
               {s.value}
             </div>
-            <div style={{ fontSize: 11, color: t.textDim, marginTop: 4 }}>
-              {s.sub}
-            </div>
+            <div style={{ fontSize: 11, color: t.textDim, marginTop: 4 }}>{s.sub}</div>
           </div>
         ))}
       </div>
 
-      {/* ── Skills + Weekly ── */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: midCols,
-          gap: isMobile ? 10 : 14,
-        }}
-      >
-        {/* Skills */}
-        <div
-          style={{
-            ...card(null, 0.28),
-            padding: isMobile ? "20px 16px" : "22px 24px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 10,
-              color: t.textDim,
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.1em",
-              marginBottom: 16,
-            }}
-          >
-            SKILLS BREAKDOWN
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {skillData.map((skill, i) => (
-              <div
-                key={i}
-                style={{ display: "flex", alignItems: "center", gap: 12 }}
-              >
-                <span
-                  style={{
-                    fontSize: 14,
-                    width: 22,
-                    textAlign: "center",
-                    color: t.textDim,
-                  }}
-                >
-                  {skill.icon}
-                </span>
-                <div style={{ flex: 1 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      marginBottom: 5,
-                    }}
-                  >
-                    <span
-                      style={{ fontSize: 13, fontWeight: 500, color: t.text }}
-                    >
-                      {skill.label}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 11,
-                        color: t.textDim,
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      {skill.value}%
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      height: 4,
-                      background: t.surface2,
-                      borderRadius: 2,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        height: "100%",
-                        borderRadius: 2,
-                        width: `${skill.value}%`,
-                        background:
-                          skill.value > 75
-                            ? t.scoreGreen
-                            : skill.value > 55
-                              ? t.accent
-                              : t.scoreYellow,
-                        transition: "width 1s cubic-bezier(0.4, 0, 0.2, 1)",
-                        transitionDelay: `${i * 0.1}s`,
-                      }}
-                    />
-                  </div>
-                </div>
+      {/* ── Row 2: This Week + Course Progress ── */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 280px",
+        gap: isMobile ? 14 : 14,
+      }}>
+
+        {/* This Week Skills */}
+        <div style={{
+          ...card,
+          padding: isMobile ? "18px 16px" : "22px 24px",
+          animation: "fadeUp 0.5s ease forwards",
+          animationDelay: "0.24s",
+          opacity: 0,
+        }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+            <div style={label}>THIS WEEK</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ height: 4, width: 80, background: t.surface2, borderRadius: 2, overflow: "hidden" }}>
+                <div style={{ height: "100%", width: `${weekProgress}%`, background: t.accent, borderRadius: 2, transition: "width 1s ease" }} />
               </div>
+              <span style={{ ...label, color: t.accent }}>{weekProgress}%</span>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            {weekSkills.map((s, i) => (
+              <button
+                key={s.id}
+                onClick={() => onNavigate(s.id)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  padding: "11px 12px",
+                  background: "transparent",
+                  border: "none",
+                  borderRadius: 8,
+                  cursor: "pointer",
+                  textAlign: "left",
+                  width: "100%",
+                  transition: "background 0.15s ease",
+                  animation: "fadeUp 0.4s ease forwards",
+                  animationDelay: `${0.28 + i * 0.05}s`,
+                  opacity: 0,
+                }}
+                onMouseEnter={e => e.currentTarget.style.background = t.surface2}
+                onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+              >
+                {/* Icon */}
+                <s.Icon size={16} style={{ flexShrink: 0, color: skillStatusColor(s) }} />
+
+                {/* Label + type */}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 13, fontWeight: 500, color: t.text }}>{s.label}</div>
+                  <div style={{ fontSize: 11, color: t.textDim, marginTop: 1 }}>{s.type}</div>
+                </div>
+
+                {/* Progress dots */}
+                <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
+                  {Array.from({ length: s.exercises }).map((_, j) => (
+                    <div key={j} style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: "50%",
+                      background: j < s.done ? skillStatusColor(s) : t.border,
+                      transition: "background 0.3s ease",
+                    }} />
+                  ))}
+                </div>
+
+                {/* Score or status */}
+                <div style={{ minWidth: 44, textAlign: "right", flexShrink: 0 }}>
+                  {s.score !== null ? (
+                    <span style={{ fontSize: 12, fontWeight: 600, fontFamily: "var(--font-mono)", color: scoreColor(s.score) }}>
+                      {s.score}%
+                    </span>
+                  ) : s.done > 0 ? (
+                    <span style={{ fontSize: 10, color: t.accent, fontFamily: "var(--font-mono)" }}>IN PROGRESS</span>
+                  ) : (
+                    <span style={{ fontSize: 10, color: t.textDim, fontFamily: "var(--font-mono)" }}>PENDING</span>
+                  )}
+                </div>
+
+                {/* Arrow */}
+                <span style={{ fontSize: 12, color: t.textDim, flexShrink: 0 }}>→</span>
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Weekly */}
-        <div
-          style={{
-            ...card(null, 0.32),
-            padding: isMobile ? "20px 16px" : "22px 24px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 10,
-              color: t.textDim,
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.1em",
-              marginBottom: 16,
-            }}
-          >
-            WEEKLY ACTIVITY
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginBottom: 18,
-            }}
-          >
-            <CircularProgress
-              value={Math.round((totalMinutes / 420) * 100)}
-              size={isMobile ? 90 : 110}
-              strokeWidth={7}
-              color={t.accent}
-              trackColor={t.border}
-            >
-              <span
-                style={{
-                  fontSize: isMobile ? 18 : 22,
-                  fontWeight: 700,
-                  color: t.text,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {Math.round((totalMinutes / 420) * 100)}%
-              </span>
-              <span
-                style={{
-                  fontSize: 9,
-                  color: t.textDim,
-                  fontFamily: "var(--font-mono)",
-                }}
-              >
-                GOAL
-              </span>
+        {/* Course Progress */}
+        <div style={{
+          ...card,
+          padding: isMobile ? "18px 16px" : "22px 24px",
+          animation: "fadeUp 0.5s ease forwards",
+          animationDelay: "0.28s",
+          opacity: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: 20,
+        }}>
+          <div style={label}>COURSE PROGRESS</div>
+
+          {/* Ring */}
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <CircularProgress value={courseProgress} size={100} strokeWidth={7} color={t.accent} trackColor={t.border}>
+              <span style={{ fontSize: 20, fontWeight: 700, color: t.text, letterSpacing: "-0.02em" }}>{courseProgress}%</span>
+              <span style={{ fontSize: 9, color: t.textDim, fontFamily: "var(--font-mono)" }}>DONE</span>
             </CircularProgress>
           </div>
-          <MiniBar
-            data={weeklyData}
-            accent={t.accent}
-            surface2={t.surface2}
-            border={t.border}
-            textDim={t.textDim}
-          />
-          <div
-            style={{
-              marginTop: 12,
-              padding: "10px 14px",
-              background: t.surface2,
-              borderRadius: 8,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              transition: tr,
-            }}
-          >
-            <span style={{ fontSize: 12, color: t.textDim }}>Weekly goal</span>
-            <span
-              style={{
-                fontSize: 12,
-                fontWeight: 600,
-                fontFamily: "var(--font-mono)",
-                color: t.text,
-              }}
-            >
-              {totalMinutes} / 420 min
-            </span>
+
+          {/* Weeks grid */}
+          <div>
+            <div style={{ ...label, marginBottom: 10 }}>WEEK TIMELINE</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+              {Array.from({ length: totalWeeks }).map((_, i) => {
+                const wk = i + 1;
+                const isComplete = wk < currentWeek;
+                const isCurrent = wk === currentWeek;
+                return (
+                  <div key={i} style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 6,
+                    background: isComplete ? t.accent + "30" : isCurrent ? t.accent : t.surface2,
+                    border: `1px solid ${isComplete ? t.accent + "50" : isCurrent ? t.accent : t.border}`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 9,
+                    fontFamily: "var(--font-mono)",
+                    color: isCurrent ? "#fff" : isComplete ? t.accent : t.textDim,
+                    fontWeight: isCurrent ? 700 : 400,
+                  }}>
+                    {wk}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: "auto" }}>
+            {[
+              { l: "Completed weeks", v: `${currentWeek - 1} / ${totalWeeks}` },
+              { l: "Current week", v: `Week ${currentWeek}` },
+              { l: "Remaining", v: `${totalWeeks - currentWeek} weeks` },
+            ].map((r, i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: 11, color: t.textDim }}>{r.l}</span>
+                <span style={{ fontSize: 11, fontWeight: 600, fontFamily: "var(--font-mono)", color: t.text }}>{r.v}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* ── Recent sessions ── */}
-      <div
-        style={{
-          ...card(null, 0.38),
-          padding: isMobile ? "20px 16px" : "22px 24px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: 14,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 10,
-              color: t.textDim,
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.1em",
-            }}
-          >
-            RECENT SESSIONS
-          </div>
-          <span
-            style={{
-              fontSize: 10,
-              color: t.accent,
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.06em",
-            }}
-          >
-            Last 7 days
-          </span>
+      {/* ── Row 3: Recent Activity ── */}
+      <div style={{
+        ...card,
+        padding: isMobile ? "18px 16px" : "22px 24px",
+        animation: "fadeUp 0.5s ease forwards",
+        animationDelay: "0.36s",
+        opacity: 0,
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <div style={label}>RECENT ACTIVITY</div>
+          <span style={{ ...label, color: t.accent }}>Last 7 days</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
           {recentSessions.map((s, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: isMobile ? 6 : 0,
-                padding: isMobile ? "10px 4px" : "11px 8px",
-                borderBottom:
-                  i < recentSessions.length - 1
-                    ? `1px solid ${t.border}`
-                    : "none",
-              }}
-            >
+            <div key={i} style={{
+              display: "flex",
+              alignItems: "center",
+              gap: isMobile ? 8 : 0,
+              padding: isMobile ? "10px 4px" : "10px 8px",
+              borderBottom: i < recentSessions.length - 1 ? `1px solid ${t.border}` : "none",
+              flexWrap: isMobile ? "wrap" : "nowrap",
+            }}>
               <div style={{ flex: 1, minWidth: isMobile ? "100%" : 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 500, color: t.text }}>
-                  {s.title}
-                </div>
-                <div style={{ fontSize: 11, color: t.textDim }}>{s.type}</div>
+                <div style={{ fontSize: 13, fontWeight: 500, color: t.text }}>{s.title}</div>
+                <div style={{ fontSize: 11, color: t.textDim, marginTop: 1 }}>{s.skill}</div>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: isMobile ? 14 : 28,
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: t.textDim,
-                    fontFamily: "var(--font-mono)",
-                  }}
-                >
-                  {s.time}
-                </div>
-                <div
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 600,
-                    fontFamily: "var(--font-mono)",
-                    color:
-                      s.score >= 85
-                        ? t.scoreGreen
-                        : s.score >= 70
-                          ? t.accent
-                          : t.scoreYellow,
-                    minWidth: 36,
-                    textAlign: "right",
-                  }}
-                >
+              <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 16 : 28 }}>
+                <span style={{ fontSize: 11, color: t.textDim, fontFamily: "var(--font-mono)" }}>{s.time}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, fontFamily: "var(--font-mono)", color: scoreColor(s.score), minWidth: 36, textAlign: "right" }}>
                   {s.score}%
-                </div>
-                <div
-                  style={{
-                    fontSize: 10,
-                    color: t.textDim,
-                    fontFamily: "var(--font-mono)",
-                    minWidth: 60,
-                    textAlign: "right",
-                  }}
-                >
-                  {s.date}
-                </div>
+                </span>
+                <span style={{ fontSize: 10, color: t.textDim, fontFamily: "var(--font-mono)", minWidth: 58, textAlign: "right" }}>{s.date}</span>
               </div>
             </div>
           ))}
@@ -666,7 +450,7 @@ export default function App() {
       ? "28px 24px"
       : "32px 36px";
 
-  const ExerciseComponent = exerciseComponents[active];
+  const ExerciseComponent = active !== "dashboard" ? exerciseComponents[active] : null;
   const meta = exerciseMeta[active];
 
   // ── Sidebar content ──────────────────────
@@ -748,14 +532,12 @@ export default function App() {
       </div>
 
       {/* Nav */}
-      <nav style={{ padding: "12px 8px", flex: 1 }}>
-        {menuItems.map((item) => (
+      <nav style={{ padding: "12px 8px", flex: 1, overflowY: "auto" }}>
+        {/* Dashboard */}
+        {menuItems.filter(m => !m.group).map((item) => (
           <button
             key={item.id}
-            onClick={() => {
-              setActive(item.id);
-              if (isMobile) setMobileOpen(false);
-            }}
+            onClick={() => { setActive(item.id); if (isMobile) setMobileOpen(false); }}
             style={{
               width: "100%",
               padding: sidebarOpen || isMobile ? "10px 14px" : "10px 0",
@@ -776,30 +558,58 @@ export default function App() {
             }}
           >
             {active === item.id && (
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  width: 3,
-                  height: 14,
-                  background: t.accent,
-                  borderRadius: 2,
-                }}
-              />
+              <div style={{ position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)", width: 3, height: 14, background: t.accent, borderRadius: 2 }} />
             )}
-            <span
-              style={{
-                fontSize: 14,
-                width: 20,
-                textAlign: "center",
-                flexShrink: 0,
-                color: active === item.id ? t.accent : t.textDim,
-              }}
-            >
-              {item.icon}
-            </span>
+            <item.Icon size={16} style={{ flexShrink: 0, color: active === item.id ? t.accent : t.textDim }} />
+            {(sidebarOpen || isMobile) && <span>{item.label}</span>}
+          </button>
+        ))}
+
+        {/* Skills section label */}
+        {(sidebarOpen || isMobile) && (
+          <div style={{
+            fontSize: 9,
+            color: t.textDim,
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "0.12em",
+            padding: "14px 14px 6px",
+            opacity: 0.6,
+          }}>
+            SKILLS
+          </div>
+        )}
+        {!(sidebarOpen || isMobile) && (
+          <div style={{ height: 1, background: t.border, margin: "10px 8px" }} />
+        )}
+
+        {/* Skill items */}
+        {menuItems.filter(m => m.group === "skills").map((item) => (
+          <button
+            key={item.id}
+            onClick={() => { setActive(item.id); if (isMobile) setMobileOpen(false); }}
+            style={{
+              width: "100%",
+              padding: sidebarOpen || isMobile ? "10px 14px" : "10px 0",
+              display: "flex",
+              alignItems: "center",
+              gap: 11,
+              background: active === item.id ? t.surface2 : "transparent",
+              border: "none",
+              borderRadius: 8,
+              color: active === item.id ? t.text : t.textDim,
+              cursor: "pointer",
+              fontSize: 13,
+              fontWeight: active === item.id ? 500 : 400,
+              transition: "all 0.2s ease",
+              justifyContent: sidebarOpen || isMobile ? "flex-start" : "center",
+              marginBottom: 2,
+              position: "relative",
+            }}
+          >
+            {active === item.id && (
+              <div style={{ position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)", width: 3, height: 14, background: t.accent, borderRadius: 2 }} />
+            )}
+            <item.Icon size={16} style={{ flexShrink: 0, color: active === item.id ? t.accent : t.textDim }} />
             {(sidebarOpen || isMobile) && <span>{item.label}</span>}
           </button>
         ))}
@@ -1102,7 +912,7 @@ export default function App() {
 
         {/* Content */}
         {active === "dashboard" ? (
-          <DashboardPanel t={t} isMobile={isMobile} />
+          <DashboardPanel t={t} isMobile={isMobile} onNavigate={setActive} />
         ) : (
           <div key={active} style={{ animation: "fadeUp 0.4s ease forwards" }}>
             <ExerciseComponent />
