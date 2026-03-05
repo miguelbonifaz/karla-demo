@@ -628,6 +628,45 @@
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ── Segmented progress ──────────────── */
+.segmentedProgress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.segments {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.segment {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background 0.3s ease;
+}
+
+.segmentDone {
+  background: var(--accent);
+}
+
+.segmentActive {
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.segmentLabel {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
 /* 3D Flip Card */
 .flipScene {
   perspective: 1000px;

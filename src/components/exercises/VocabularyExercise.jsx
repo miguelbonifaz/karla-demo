@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./Exercise.module.css";
+import SegmentedProgress from "./SegmentedProgress";
 
 const cards = [
   // — Home —
@@ -222,17 +223,7 @@ export default function VocabularyExercise() {
 
   return (
     <div className={styles.exercise}>
-      <div className={styles.vocabProgress}>
-        <span className={styles.vocabCount}>
-          {index + 1} / {cards.length}
-        </span>
-        <div className={styles.progressBar}>
-          <div
-            className={styles.progressFill}
-            style={{ width: `${(index / cards.length) * 100}%` }}
-          />
-        </div>
-      </div>
+      <SegmentedProgress current={index} total={cards.length} />
 
       <div className={styles.flipScene} onClick={flip}>
         <div className={`${styles.flipCard} ${flipped ? styles.flipped : ""}`}>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import styles from "./Exercise.module.css";
+import SegmentedProgress from "./SegmentedProgress";
 
 const tracks = [
   {
@@ -443,13 +444,7 @@ export default function ListeningExercise() {
   if (done) {
     return (
       <div className={styles.exercise}>
-        <div className={styles.vocabProgress}>
-          <span className={styles.vocabCount}>{total}/{total}</span>
-          <div className={styles.progressBar}>
-            <div className={styles.progressFill} style={{ width: "100%" }} />
-          </div>
-          <span className={styles.vocabCount}>100%</span>
-        </div>
+        <SegmentedProgress current={total} total={total} label={`${total} / ${total}`} />
         <div className={styles.vocabDone}>
           <p className={styles.doneNumber}>{total}</p>
           <p className={styles.doneLabel}>Tracks complete</p>
@@ -466,18 +461,7 @@ export default function ListeningExercise() {
 
   return (
     <div className={styles.exercise}>
-      <div className={styles.vocabProgress}>
-        <span className={styles.vocabCount}>
-          Track {currentIndex + 1}/{total}
-        </span>
-        <div className={styles.progressBar}>
-          <div
-            className={styles.progressFill}
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <span className={styles.vocabCount}>{Math.round(progress)}%</span>
-      </div>
+      <SegmentedProgress current={currentIndex} total={total} />
 
       {phase === "listen" && (
         <AudioPlayer key={track.id} track={track} onReady={handleReady} />

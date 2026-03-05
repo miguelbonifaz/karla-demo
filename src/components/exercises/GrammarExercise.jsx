@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./Exercise.module.css";
+import SegmentedProgress from "./SegmentedProgress";
 
 const exercises = [
   // 1 — Situational (fill-in-the-blank with options)
@@ -359,13 +360,7 @@ export default function GrammarExercise() {
   if (done) {
     return (
       <div className={styles.exercise}>
-        <div className={styles.vocabProgress}>
-          <span className={styles.vocabCount}>{total}/{total}</span>
-          <div className={styles.progressBar}>
-            <div className={styles.progressFill} style={{ width: "100%" }} />
-          </div>
-          <span className={styles.vocabCount}>100%</span>
-        </div>
+        <SegmentedProgress current={total} total={total} label={`${total} / ${total}`} />
         <div className={styles.vocabDone}>
           <p className={styles.doneNumber}>{total}</p>
           <p className={styles.doneLabel}>Exercises complete</p>
@@ -378,13 +373,7 @@ export default function GrammarExercise() {
 
   return (
     <div className={styles.exercise}>
-      <div className={styles.vocabProgress}>
-        <span className={styles.vocabCount}>Exercise {currentIndex + 1}/{total}</span>
-        <div className={styles.progressBar}>
-          <div className={styles.progressFill} style={{ width: `${progress}%` }} />
-        </div>
-        <span className={styles.vocabCount}>{Math.round(progress)}%</span>
-      </div>
+      <SegmentedProgress current={currentIndex} total={total} />
 
       {userAnswers ? (
         <Results
