@@ -955,6 +955,9 @@ export default function App() {
             transition: `width 0.3s cubic-bezier(0.4, 0, 0.2, 1), ${tr}`,
             overflow: "hidden",
             flexShrink: 0,
+            position: "sticky",
+            top: 0,
+            height: "100vh",
           }}
         >
           {sidebarContent}
