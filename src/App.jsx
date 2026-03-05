@@ -778,8 +778,9 @@ export default function App() {
 
       {/* Main */}
       <main
-        style={{ flex: 1, overflow: "auto", padding: mainPad, transition: tr }}
+        style={{ flex: 1, overflow: "auto", transition: tr }}
       >
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: mainPad }}>
         {/* Header */}
         <div
           style={{
@@ -920,6 +921,7 @@ export default function App() {
             <ExerciseComponent />
           </div>
         )}
+        </div>
       </main>
     </div>
   );
