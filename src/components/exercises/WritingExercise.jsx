@@ -9,9 +9,7 @@ const prompts = [
     level: "A1 - Beginner",
     title: "My Daily Routine",
     intro:
-      "Hi! Let's practice writing about your day. Write a few sentences about what you do every day. Don't worry about mistakes, just try!",
-    prompt:
-      "Write about your daily routine. For example: What time do you wake up? What do you eat? What do you do in the afternoon?",
+      "Let's practice writing about your day. Don't worry about mistakes — just try!",
     questions: [
       "What time do you wake up?",
       "What do you eat for breakfast?",
@@ -34,8 +32,7 @@ const prompts = [
     level: "A1 - Beginner",
     title: "Write About Your Favorite Food",
     intro:
-      "Let's write a short paragraph about your favorite food. Tell me what it is, why you like it, and when you eat it.",
-    prompt: "Write 3-5 sentences about your favorite food.",
+      "Tell me about your favorite food. Answer the questions below in simple sentences.",
     questions: [
       "What is your favorite food?",
       "Why do you like it?",
@@ -115,7 +112,7 @@ export default function WritingExercise() {
             You finished all {total} writing exercises. Keep practising to build
             fluency and confidence.
           </p>
-          <button className={styles.submitBtn} onClick={handleRestart}>
+          <button className={styles.doneBtn} onClick={handleRestart}>
             Start over
           </button>
         </div>
@@ -135,10 +132,6 @@ export default function WritingExercise() {
         </div>
 
         <p className={styles.promptIntro}>{prompt.intro}</p>
-
-        <div className={styles.promptBox}>
-          <p className={styles.promptBoxText}>{prompt.prompt}</p>
-        </div>
 
         {prompt.questions && (
           <div className={styles.writingQuestions}>

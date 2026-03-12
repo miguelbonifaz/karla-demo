@@ -365,7 +365,7 @@ export default function GrammarExercise() {
           <p className={styles.doneNumber}>{total}</p>
           <p className={styles.doneLabel}>Exercises complete</p>
           <p className={styles.doneSub}>You finished all {total} grammar exercises. Keep practising every day.</p>
-          <button className={styles.submitBtn} onClick={handleRestart}>Start over</button>
+          <button className={styles.doneBtn} onClick={handleRestart}>Start over</button>
         </div>
       </div>
     );

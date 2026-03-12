@@ -451,7 +451,7 @@ export default function ListeningExercise() {
           <p className={styles.doneSub}>
             You finished all {total} listening exercises. Regular practice sharpens your ear over time.
           </p>
-          <button className={styles.submitBtn} onClick={handleRestart}>
+          <button className={styles.doneBtn} onClick={handleRestart}>
             Start over
           </button>
         </div>
