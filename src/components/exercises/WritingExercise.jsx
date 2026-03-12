@@ -157,7 +157,6 @@ export default function WritingExercise() {
                     type="text"
                     value={answers[i] ?? ""}
                     onChange={(e) => updateAnswer(i, e.target.value)}
-                    placeholder={prompt.starters?.[i] ? `${prompt.starters[i]} ...` : "Write a short note"}
                   />
                 </li>
               ))}
