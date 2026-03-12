@@ -17,6 +17,11 @@ const prompts = [
       "What do you eat for breakfast?",
       "What do you do after school or work?",
     ],
+    starters: [
+      "I wake up at",
+      "For breakfast, I eat",
+      "After school or work, I",
+    ],
     hints: [
       "Use simple words like 'I wake up at 7 o'clock.'",
       "Write about things you do every day.",
@@ -36,6 +41,11 @@ const prompts = [
       "Why do you like it?",
       "When do you eat it?",
     ],
+    starters: [
+      "My favorite food is",
+      "I like it because",
+      "I usually eat it",
+    ],
     hints: [
       "Start with: 'My favorite food is …'",
       "Use simple words like 'I like it because it is tasty.'",
@@ -46,28 +56,42 @@ const prompts = [
 
 export default function WritingExercise() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [text, setText] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [done, setDone] = useState(false);
+  const [answers, setAnswers] = useState(() =>
+    (prompts[0].questions ?? []).map(() => ""),
+  );
 
   const total = prompts.length;
   const prompt = prompts[currentIndex];
-  const progress = ((currentIndex + (submitted ? 1 : 0)) / total) * 100;
+  const answeredCount = answers.filter((answer) => answer.trim() !== "").length;
+  const allAnswered = answeredCount === (prompt.questions?.length ?? 0);
+  const responsePreview = answers
+    .map((answer, index) => {
+      const cleanAnswer = answer.trim();
+      if (!cleanAnswer) return null;
+      return `${prompt.questions[index]} ${cleanAnswer}`;
+    })
+    .filter(Boolean);
 
-  const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-  const { min, max } = prompt.wordTarget;
-  const inRange = words >= min && words <= max;
+  function updateAnswer(index, value) {
+    setAnswers((current) =>
+      current.map((answer, answerIndex) =>
+        answerIndex === index ? value : answer,
+      ),
+    );
+  }
 
   function handleSubmit() {
-    if (words < min) return;
+    if (!allAnswered) return;
     setSubmitted(true);
   }
 
   function handleNext() {
     if (currentIndex < total - 1) {
       setCurrentIndex((i) => i + 1);
-      setText("");
       setSubmitted(false);
+      setAnswers((prompts[currentIndex + 1].questions ?? []).map(() => ""));
     } else {
       setDone(true);
     }
@@ -75,9 +99,9 @@ export default function WritingExercise() {
 
   function handleRestart() {
     setCurrentIndex(0);
-    setText("");
     setSubmitted(false);
     setDone(false);
+    setAnswers((prompts[0].questions ?? []).map(() => ""));
   }
 
   if (done) {
@@ -118,12 +142,29 @@ export default function WritingExercise() {
 
         {prompt.questions && (
           <div className={styles.writingQuestions}>
-            <p className={styles.writingQLabel}>Questions:</p>
+            <div className={styles.writingQuestionsHeader}>
+              <p className={styles.writingQLabel}>Guiding questions</p>
+              <span className={styles.writingQProgress}>
+                {answeredCount}/{prompt.questions.length} answered
+              </span>
+            </div>
             <ol className={styles.writingQList}>
               {prompt.questions.map((q, i) => (
-                <li key={i}>{q}</li>
+                <li key={i} className={styles.writingQuestionItem}>
+                  <div className={styles.writingQuestionText}>{q}</div>
+                  <input
+                    className={styles.writingAnswerInput}
+                    type="text"
+                    value={answers[i] ?? ""}
+                    onChange={(e) => updateAnswer(i, e.target.value)}
+                    placeholder={prompt.starters?.[i] ? `${prompt.starters[i]} ...` : "Write a short note"}
+                  />
+                </li>
               ))}
             </ol>
+            <div className={styles.writingQuestionHint}>
+              Answer each question with a short sentence.
+            </div>
           </div>
         )}
 
@@ -142,25 +183,13 @@ export default function WritingExercise() {
       {/* Write area / result */}
       {!submitted ? (
         <div className={styles.writeArea}>
-          <div className={styles.textareaWrap}>
-            <textarea
-              className={styles.textarea}
-              placeholder="Begin writing here…"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              rows={6}
-            />
-            <div
-              className={`${styles.wordCount} ${inRange ? styles.inRange : ""}`}
-            >
-              {words} words
-              {inRange && <span className={styles.checkMark}> ✓</span>}
-            </div>
-          </div>
+          <p className={styles.writingTarget}>
+            Answer all {prompt.questions.length} questions before submitting.
+          </p>
           <button
             className={styles.submitBtn}
             onClick={handleSubmit}
-            disabled={words < min}
+            disabled={!allAnswered}
           >
             Submit Writing
           </button>
@@ -168,18 +197,18 @@ export default function WritingExercise() {
       ) : (
         <div className={styles.writingResult}>
           <div className={styles.submittedText}>
-            <p className={styles.submittedLabel}>Your response</p>
-            <p className={styles.submittedBody}>{text}</p>
+            <p className={styles.submittedLabel}>Your answers</p>
+            <div className={styles.submittedList}>
+              {responsePreview.map((item, index) => (
+                <p key={index} className={styles.submittedBody}>{item}</p>
+              ))}
+            </div>
           </div>
           <div className={styles.writingFeedback}>
             <p className={styles.feedbackTitle}>Well done.</p>
             <p className={styles.feedbackSub}>
-              You wrote <strong>{words} words</strong>.{" "}
-              {inRange
-                ? "You hit the target range."
-                : words < min
-                  ? `Try to expand your response by ${min - words} more words next time.`
-                  : `Great depth — try to be more concise next time.`}
+              You answered <strong>{answeredCount}</strong> guided questions.
+              Keep your answers clear and complete.
             </p>
             <div className={styles.writingActions}>
               <button className={styles.retryBtn} onClick={() => setSubmitted(false)}>

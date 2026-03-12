@@ -225,24 +225,79 @@
   margin-bottom: 14px;
 }
 
+.writingQuestionsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
 .writingQLabel {
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink);
-  margin-bottom: 6px;
+}
+
+.writingQProgress {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-mono);
 }
 
 .writingQList {
-  padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
+  list-style: none;
+  padding-left: 0;
 }
 
-.writingQList li {
+.writingQuestionItem {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+
+.writingQuestionText {
   font-size: 0.85rem;
   font-weight: 400;
   color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.writingAnswerInput {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.writingAnswerInput::placeholder {
+  color: var(--faint);
+}
+
+.writingAnswerInput:focus {
+  border-color: var(--accent-l);
+}
+
+.writingQuestionHint {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -341,49 +396,10 @@
   gap: 16px;
 }
 
-.textareaWrap {
-  position: relative;
-}
-
-.textarea {
-  width: 100%;
-  resize: vertical;
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--ink);
-  transition: border-color 0.2s;
-  outline: none;
-}
-
-.textarea::placeholder {
-  color: var(--faint);
-}
-.textarea:focus {
-  border-color: var(--accent-l);
-}
-
-.wordCount {
-  position: absolute;
-  bottom: 10px;
-  right: 14px;
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  transition: color 0.2s;
-}
-
-.wordCount.inRange {
-  color: var(--success-clr);
-}
-.checkMark {
-  font-size: 0.75rem;
+.writingTarget {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .writingResult {
@@ -415,6 +431,12 @@
   line-height: 1.75;
   color: var(--ink);
   white-space: pre-wrap;
+}
+
+.submittedList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .writingFeedback {

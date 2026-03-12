@@ -7,6 +7,9 @@ import LearningExercise from "./components/exercises/LearningExercise";
 import ListeningExercise from "./components/exercises/ListeningExercise";
 import GrammarExercise from "./components/exercises/GrammarExercise";
 
+const INSTALL_DISMISS_KEY = "lingua-install-dismissed-at";
+const INSTALL_REMINDER_MS = 1000 * 60 * 60 * 24 * 7;
+
 /* ── Data ───────────────────────────────── */
 const menuItems = [
   { id: "dashboard", label: "Dashboard", Icon: LayoutDashboard, group: null },
@@ -53,6 +56,168 @@ const recentSessions = [
   { title: "TH Sounds (/θ/ /ð/)", skill: "Speaking", score: 76, time: "8 min", date: "Yesterday" },
   { title: "Travel Vocabulary Set 3", skill: "Vocabulary", score: 84, time: "6 min", date: "Yesterday" },
 ];
+
+function isIosSafari() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const isIos =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (ua.includes("Mac") && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  return isIos && isSafari;
+}
+
+function isStandaloneMode() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function wasInstallPromptDismissed() {
+  if (typeof window === "undefined") return false;
+  const rawValue = window.localStorage.getItem(INSTALL_DISMISS_KEY);
+  const dismissedAt = Number(rawValue);
+
+  if (!Number.isFinite(dismissedAt)) {
+    window.localStorage.removeItem(INSTALL_DISMISS_KEY);
+    return false;
+  }
+
+  return Date.now() - dismissedAt < INSTALL_REMINDER_MS;
+}
+
+function usePwaInstall() {
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [standalone, setStandalone] = useState(() => isStandaloneMode());
+  const [iosSafari] = useState(() => isIosSafari());
+  const [dismissed, setDismissed] = useState(() => wasInstallPromptDismissed());
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(display-mode: standalone)");
+    const handleDisplayMode = (event) => setStandalone(event.matches || window.navigator.standalone === true);
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setDeferredPrompt(event);
+    };
+    const handleInstalled = () => {
+      window.localStorage.removeItem(INSTALL_DISMISS_KEY);
+      setDismissed(false);
+      setDeferredPrompt(null);
+      setStandalone(true);
+    };
+
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", handleDisplayMode);
+    } else {
+      mediaQuery.addListener(handleDisplayMode);
+    }
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleInstalled);
+
+    return () => {
+      if (mediaQuery.removeEventListener) {
+        mediaQuery.removeEventListener("change", handleDisplayMode);
+      } else {
+        mediaQuery.removeListener(handleDisplayMode);
+      }
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
+  }, []);
+
+  const dismiss = () => {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now()));
+    }
+    setDismissed(true);
+  };
+
+  const promptInstall = async () => {
+    if (!deferredPrompt) return false;
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    setDeferredPrompt(null);
+    if (outcome !== "accepted") dismiss();
+    return outcome === "accepted";
+  };
+
+  return {
+    canPromptInstall: Boolean(deferredPrompt),
+    iosSafari,
+    standalone,
+    dismissed,
+    shouldShow: !standalone && !dismissed && (Boolean(deferredPrompt) || iosSafari),
+    dismiss,
+    promptInstall,
+  };
+}
+
+function InstallCard({ t, isMobile, installState }) {
+  const cardStyle = {
+    display: "flex",
+    alignItems: isMobile ? "flex-start" : "center",
+    justifyContent: "space-between",
+    flexDirection: isMobile ? "column" : "row",
+    gap: 14,
+    padding: isMobile ? "16px" : "18px 20px",
+    borderRadius: 12,
+    border: `1px solid ${t.accent}33`,
+    background: `linear-gradient(135deg, ${t.accent}1C, ${t.surface})`,
+  };
+
+  return (
+    <div style={cardStyle}>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontSize: 10, color: t.accent, fontFamily: "var(--font-mono)", letterSpacing: "0.1em", marginBottom: 6 }}>
+          INSTALL APP
+        </div>
+        <div style={{ fontSize: isMobile ? 15 : 16, fontWeight: 600, color: t.text, letterSpacing: "-0.02em" }}>
+          {installState.canPromptInstall ? "Add Lingua to your home screen" : "Install Lingua from Safari"}
+        </div>
+        <p style={{ fontSize: 12, color: t.textDim, marginTop: 4, maxWidth: 560 }}>
+          {installState.canPromptInstall
+            ? "Install Lingua for a fullscreen experience and faster relaunches from your phone."
+            : "On iPhone, tap Share and choose Add to Home Screen to install Lingua as a standalone app."}
+        </p>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, width: isMobile ? "100%" : "auto" }}>
+        {installState.canPromptInstall && (
+          <button
+            onClick={installState.promptInstall}
+            style={{
+              background: t.accent,
+              color: "#fff",
+              border: "none",
+              borderRadius: 10,
+              padding: "10px 14px",
+              fontSize: 12,
+              fontWeight: 600,
+              letterSpacing: "0.02em",
+              boxShadow: t.shadow,
+              width: isMobile ? "100%" : "auto",
+            }}
+          >
+            Install app
+          </button>
+        )}
+        <button
+          onClick={installState.dismiss}
+          style={{
+            background: "transparent",
+            color: t.textDim,
+            border: `1px solid ${t.border}`,
+            borderRadius: 10,
+            padding: "10px 14px",
+            fontSize: 12,
+            fontFamily: "var(--font-mono)",
+            width: isMobile ? "100%" : "auto",
+          }}
+        >
+          Maybe later
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /* ── Sub-components ─────────────────────── */
 function CircularProgress({ value, size = 80, strokeWidth = 6, color, trackColor, children }) {
@@ -115,7 +280,7 @@ function ThemeToggle({ isDark, onToggle, t }) {
 }
 
 /* ── Dashboard panel ────────────────────── */
-function DashboardPanel({ t, isMobile, onNavigate }) {
+function DashboardPanel({ t, isMobile, onNavigate, installState }) {
   const tr = "background 0.4s ease, color 0.4s ease, border-color 0.4s ease";
   const totalExercises = weekSkills.reduce((a, b) => a + b.exercises, 0);
   const doneExercises = weekSkills.reduce((a, b) => a + b.done, 0);
@@ -152,6 +317,9 @@ function DashboardPanel({ t, isMobile, onNavigate }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? 14 : 18 }}>
+      {installState.shouldShow && (
+        <InstallCard t={t} isMobile={isMobile} installState={installState} />
+      )}
 
       {/* ── Row 1: Stats ── */}
       <div style={{
@@ -233,7 +401,7 @@ function DashboardPanel({ t, isMobile, onNavigate }) {
                 onMouseLeave={e => e.currentTarget.style.background = "transparent"}
               >
                 {/* Icon */}
-                <s.Icon size={16} style={{ flexShrink: 0, color: skillStatusColor(s) }} />
+                <s.Icon size={16} style={{ flexShrink: 0, color: t.iconColor }} />
 
                 {/* Label + type */}
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -386,6 +554,7 @@ function DashboardPanel({ t, isMobile, onNavigate }) {
 const themes = {
   dark: {
     accent: "#E8553A",
+    iconColor: "#B8B0A8",
     bg: "#0F0F0F",
     surface: "#1A1A1A",
     surface2: "#242424",
@@ -400,6 +569,7 @@ const themes = {
   },
   light: {
     accent: "#D94420",
+    iconColor: "#6E6761",
     bg: "#F5F2EE",
     surface: "#FFFFFF",
     surface2: "#F0ECE7",
@@ -432,6 +602,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const width = useWindowWidth();
+  const installState = usePwaInstall();
 
   const isMobile = width < 768;
   const t = isDark ? themes.dark : themes.light;
@@ -444,6 +615,10 @@ export default function App() {
       "data-theme",
       isDark ? "dark" : "light",
     );
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#0F0F0F" : "#F5F2EE");
+    }
   }, [isDark]);
 
   const mainPad = isMobile
@@ -915,7 +1090,7 @@ export default function App() {
 
         {/* Content */}
         {active === "dashboard" ? (
-          <DashboardPanel t={t} isMobile={isMobile} onNavigate={setActive} />
+          <DashboardPanel t={t} isMobile={isMobile} onNavigate={setActive} installState={installState} />
         ) : (
           <div key={active} style={{ animation: "fadeUp 0.4s ease forwards" }}>
             <ExerciseComponent />
