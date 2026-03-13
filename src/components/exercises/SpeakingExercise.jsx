@@ -130,21 +130,9 @@ export default function SpeakingExercise() {
 
       {/* ── Sentence card ── */}
       <div style={css.sentenceCard}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 20, marginBottom: 16 }}>
-          <span style={css.ipaDisplay}>{sentence.phoneme}</span>
-          <div>
-            <div style={{ fontSize: "0.68rem", fontFamily: "var(--font-mono)", letterSpacing: "0.12em", color: "var(--accent)", marginBottom: 4 }}>
-              {sentence.name.toUpperCase()}
-            </div>
-            <p style={{ fontSize: "1.15rem", fontFamily: "var(--font-display)", fontWeight: 400, color: "var(--ink)", lineHeight: 1.55, margin: 0 }}>
-              {sentence.text}
-            </p>
-          </div>
-        </div>
-        <div style={css.tipBox}>
-          <span style={{ color: "var(--accent)", flexShrink: 0, fontSize: "0.8rem" }}>◎</span>
-          <span style={{ fontSize: "0.82rem", color: "var(--muted)", lineHeight: 1.5 }}>{sentence.tip}</span>
-        </div>
+        <p style={{ fontSize: "1.15rem", fontFamily: "var(--font-display)", fontWeight: 400, color: "var(--ink)", lineHeight: 1.55, margin: 0 }}>
+          {sentence.text}
+        </p>
       </div>
 
       {/* ── Recorder ── */}
