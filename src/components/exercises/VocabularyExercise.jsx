@@ -171,13 +171,15 @@ const cards = [
   },
 ];
 
+const sampleCards = cards.slice(0, 5);
+
 export default function VocabularyExercise() {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState(new Set());
   const [done, setDone] = useState(false);
 
-  const card = cards[index];
+  const card = sampleCards[index];
 
   function flip() {
     setFlipped((f) => !f);
@@ -186,7 +188,7 @@ export default function VocabularyExercise() {
   function advance(isKnown) {
     if (isKnown) setKnown((prev) => new Set([...prev, index]));
     setFlipped(false);
-    if (index + 1 >= cards.length) {
+    if (index + 1 >= sampleCards.length) {
       setDone(true);
     } else {
       setTimeout(() => setIndex((i) => i + 1), 150);
@@ -205,13 +207,13 @@ export default function VocabularyExercise() {
       <div className={styles.exercise}>
         <div className={styles.vocabDone}>
           <p className={styles.doneNumber}>
-            {known.size}/{cards.length}
+            {known.size}/{sampleCards.length}
           </p>
           <p className={styles.doneLabel}>words confident</p>
           <p className={styles.doneSub}>
-            {known.size === cards.length
+            {known.size === sampleCards.length
               ? "Perfect round. Your vocabulary is growing."
-              : `Review the ${cards.length - known.size} remaining words soon.`}
+              : `Review the ${sampleCards.length - known.size} remaining words soon.`}
           </p>
           <button className={styles.retryBtn} onClick={restart}>
             Review again
@@ -223,7 +225,7 @@ export default function VocabularyExercise() {
 
   return (
     <div className={styles.exercise}>
-      <SegmentedProgress current={flipped ? index + 1 : index} total={cards.length} />
+      <SegmentedProgress current={flipped ? index + 1 : index} total={sampleCards.length} />
 
       <div className={styles.flipScene} onClick={flip}>
         <div className={`${styles.flipCard} ${flipped ? styles.flipped : ""}`}>
@@ -231,8 +233,6 @@ export default function VocabularyExercise() {
           <div className={styles.flipFront}>
             <span className={styles.flipHint}>tap to reveal</span>
             <h2 className={styles.flashWord}>{card.word}</h2>
-            <p className={styles.flashPhonetic}>{card.phonetic}</p>
-            <span className={styles.flashType}>{card.type}</span>
           </div>
           {/* Back */}
           <div className={styles.flipBack}>

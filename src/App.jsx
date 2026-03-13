@@ -44,7 +44,7 @@ const weekSkills = [
   { id: "writing", label: "Writing", Icon: PenLine, exercises: 4, done: 4, score: 82, type: "Free Write · Paragraph" },
   { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 2, score: 91, type: "Listen & Answer" },
   { id: "speaking", label: "Speaking", Icon: Mic, exercises: 2, done: 1, score: 76, type: "Read Aloud" },
-  { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 4, done: 0, score: null, type: "Flashcard" },
+  { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 1, done: 0, score: null, type: "Flashcards · 5 cards" },
   { id: "reading", label: "Reading", Icon: BookText, exercises: 2, done: 0, score: null, type: "Read & Comprehend" },
   { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 6, done: 0, score: null, type: "Correction · Fill in the Blank" },
 ];
@@ -53,8 +53,8 @@ const recentSessions = [
   { title: "Opinion Essay: Technology", skill: "Writing", score: 88, time: "18 min", date: "Today" },
   { title: "Free Write: My Hometown", skill: "Writing", score: 76, time: "12 min", date: "Today" },
   { title: "Business Podcast — Ep. 4", skill: "Listening", score: 91, time: "10 min", date: "Today" },
-  { title: "TH Sounds (/θ/ /ð/)", skill: "Speaking", score: 76, time: "8 min", date: "Yesterday" },
-  { title: "Travel Vocabulary Set 3", skill: "Vocabulary", score: 84, time: "6 min", date: "Yesterday" },
+  { title: "Read Aloud: Daily Sentences", skill: "Speaking", score: 76, time: "8 min", date: "Yesterday" },
+  { title: "Home Vocabulary Sample", skill: "Vocabulary", score: 100, time: "3 min", date: "Today" },
 ];
 
 function isIosSafari() {
