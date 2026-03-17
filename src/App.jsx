@@ -40,13 +40,47 @@ const exerciseMeta = {
 };
 
 /* ── Weekly skill plan data ─────────────── */
-const weekSkills = [
-  { id: "writing", label: "Writing", Icon: PenLine, exercises: 4, done: 4, score: 82, type: "Free Write · Paragraph" },
-  { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 2, score: 91, type: "Listen & Answer" },
-  { id: "speaking", label: "Speaking", Icon: Mic, exercises: 2, done: 1, score: 76, type: "Read Aloud" },
-  { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 1, done: 0, score: null, type: "Flashcards · 5 cards" },
-  { id: "reading", label: "Reading", Icon: BookText, exercises: 2, done: 0, score: null, type: "Read & Comprehend" },
-  { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 6, done: 0, score: null, type: "Correction · Fill in the Blank" },
+const TOTAL_WEEKS = 12;
+const CURRENT_WEEK = 4;
+
+const weeklyPlan = [
+  {
+    week: 1,
+    skills: [
+      { id: "writing", label: "Writing", Icon: PenLine, exercises: 3, done: 3, score: 84, type: "Personal Paragraph" },
+      { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 2, score: 89, type: "Short Dialogues" },
+      { id: "speaking", label: "Speaking", Icon: Mic, exercises: 2, done: 2, score: 81, type: "Read Aloud" },
+      { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 2, done: 2, score: 86, type: "Home Essentials" },
+    ],
+  },
+  {
+    week: 2,
+    skills: [
+      { id: "writing", label: "Writing", Icon: PenLine, exercises: 3, done: 3, score: 85, type: "Routine Email" },
+      { id: "reading", label: "Reading", Icon: BookText, exercises: 2, done: 2, score: 80, type: "Read & Comprehend" },
+      { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 4, done: 4, score: 83, type: "Present Simple Review" },
+      { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 2, done: 2, score: 88, type: "Food & Shopping" },
+    ],
+  },
+  {
+    week: 3,
+    skills: [
+      { id: "writing", label: "Writing", Icon: PenLine, exercises: 4, done: 2, score: 74, type: "Opinion Paragraph" },
+      { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 1, score: 78, type: "Podcast Notes" },
+      { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 5, done: 3, score: 72, type: "Past Tense Practice" },
+    ],
+  },
+  {
+    week: 4,
+    skills: [
+      { id: "writing", label: "Writing", Icon: PenLine, exercises: 4, done: 4, score: 82, type: "Free Write · Paragraph" },
+      { id: "listening", label: "Listening", Icon: Headphones, exercises: 2, done: 2, score: 91, type: "Listen & Answer" },
+      { id: "speaking", label: "Speaking", Icon: Mic, exercises: 2, done: 1, score: 76, type: "Read Aloud" },
+      { id: "vocabulary", label: "Vocabulary", Icon: BookOpen, exercises: 1, done: 0, score: null, type: "Flashcards · 5 cards" },
+      { id: "reading", label: "Reading", Icon: BookText, exercises: 2, done: 0, score: null, type: "Read & Comprehend" },
+      { id: "grammar", label: "Grammar", Icon: LetterText, exercises: 6, done: 0, score: null, type: "Correction · Fill in the Blank" },
+    ],
+  },
 ];
 
 const recentSessions = [
@@ -282,14 +316,31 @@ function ThemeToggle({ isDark, onToggle, t }) {
 /* ── Dashboard panel ────────────────────── */
 function DashboardPanel({ t, isMobile, onNavigate, installState }) {
   const tr = "background 0.4s ease, color 0.4s ease, border-color 0.4s ease";
-  const totalExercises = weekSkills.reduce((a, b) => a + b.exercises, 0);
-  const doneExercises = weekSkills.reduce((a, b) => a + b.done, 0);
-  const weekProgress = Math.round((doneExercises / totalExercises) * 100);
-
-  // Semanas del curso: 12 total, van por semana 4
-  const totalWeeks = 12;
-  const currentWeek = 4;
-  const courseProgress = Math.round((currentWeek / totalWeeks) * 100);
+  const currentWeekPlan = weeklyPlan.find((week) => week.week === CURRENT_WEEK) ?? {
+    week: CURRENT_WEEK,
+    skills: [],
+  };
+  const currentWeekSkills = currentWeekPlan.skills;
+  const totalExercises = currentWeekSkills.reduce((sum, skill) => sum + skill.exercises, 0);
+  const doneExercises = currentWeekSkills.reduce((sum, skill) => sum + skill.done, 0);
+  const weekProgress = totalExercises > 0 ? Math.round((doneExercises / totalExercises) * 100) : 0;
+  const completedWeeks = weeklyPlan.filter(
+    (week) => week.skills.length > 0 && week.skills.every((skill) => skill.done >= skill.exercises),
+  ).length;
+  const priorWeeks = weeklyPlan.filter((week) => week.week < CURRENT_WEEK);
+  const overdueWeeks = priorWeeks.filter((week) =>
+    week.skills.some((skill) => skill.done < skill.exercises),
+  );
+  const overdueSkills = overdueWeeks.flatMap((week) =>
+    week.skills
+      .filter((skill) => skill.done < skill.exercises)
+      .map((skill) => ({
+        ...skill,
+        week: week.week,
+        remaining: skill.exercises - skill.done,
+      })),
+  );
+  const courseProgress = Math.round((completedWeeks / TOTAL_WEEKS) * 100);
 
   const scoreColor = (score) =>
     score >= 85 ? t.scoreGreen : score >= 70 ? t.accent : t.scoreYellow;
@@ -330,8 +381,8 @@ function DashboardPanel({ t, isMobile, onNavigate, installState }) {
         {[
           { label: "Current Level", value: "B1", sub: "Intermediate" },
           { label: "Week Progress", value: `${doneExercises}/${totalExercises}`, sub: "exercises done" },
-          { label: "Course", value: `Wk ${currentWeek}`, sub: `of ${totalWeeks} weeks` },
-          { label: "Streak", value: "15d", sub: "keep it up!", accent: true },
+          { label: "Course", value: `Wk ${CURRENT_WEEK}`, sub: overdueWeeks.length ? `${overdueWeeks.length} overdue week${overdueWeeks.length > 1 ? "s" : ""}` : "on schedule" },
+          { label: "Streak", value: "15d", sub: `${completedWeeks} week${completedWeeks === 1 ? "" : "s"} fully completed`, accent: true },
         ].map((s, i) => (
           <div key={i} style={{
             ...card,
@@ -377,7 +428,7 @@ function DashboardPanel({ t, isMobile, onNavigate, installState }) {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            {weekSkills.map((s, i) => (
+            {currentWeekSkills.map((s, i) => (
               <button
                 key={s.id}
                 onClick={() => onNavigate(s.id)}
@@ -440,6 +491,51 @@ function DashboardPanel({ t, isMobile, onNavigate, installState }) {
               </button>
             ))}
           </div>
+
+          {overdueSkills.length > 0 && (
+            <div
+              style={{
+                marginTop: 18,
+                paddingTop: 16,
+                borderTop: `1px solid ${t.border}`,
+              }}
+            >
+              <div style={{ ...label, marginBottom: 12, color: t.accent }}>
+                CARRIED OVER FROM PREVIOUS WEEKS
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {overdueSkills.map((skill, i) => (
+                  <div
+                    key={`${skill.week}-${skill.id}`}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: "10px 12px",
+                      borderRadius: 8,
+                      background: t.surface2,
+                      animation: "fadeUp 0.4s ease forwards",
+                      animationDelay: `${0.52 + i * 0.05}s`,
+                      opacity: 0,
+                    }}
+                  >
+                    <skill.Icon size={15} style={{ flexShrink: 0, color: t.accent }} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 12, fontWeight: 500, color: t.text }}>
+                        {skill.label}
+                      </div>
+                      <div style={{ fontSize: 11, color: t.textDim, marginTop: 1 }}>
+                        Week {skill.week} · {skill.remaining} pending
+                      </div>
+                    </div>
+                    <span style={{ fontSize: 10, color: t.accent, fontFamily: "var(--font-mono)" }}>
+                      {skill.done}/{skill.exercises}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Course Progress */}
@@ -467,10 +563,13 @@ function DashboardPanel({ t, isMobile, onNavigate, installState }) {
           <div>
             <div style={{ ...label, marginBottom: 10 }}>WEEK TIMELINE</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-              {Array.from({ length: totalWeeks }).map((_, i) => {
+              {Array.from({ length: TOTAL_WEEKS }).map((_, i) => {
                 const wk = i + 1;
-                const isComplete = wk < currentWeek;
-                const isCurrent = wk === currentWeek;
+                const weekData = weeklyPlan.find((week) => week.week === wk);
+                const isComplete =
+                  weekData?.skills.length > 0 &&
+                  weekData.skills.every((skill) => skill.done >= skill.exercises);
+                const isCurrent = wk === CURRENT_WEEK;
                 return (
                   <div key={i} style={{
                     width: 28,
@@ -496,9 +595,9 @@ function DashboardPanel({ t, isMobile, onNavigate, installState }) {
           {/* Stats */}
           <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: "auto" }}>
             {[
-              { l: "Completed weeks", v: `${currentWeek - 1} / ${totalWeeks}` },
-              { l: "Current week", v: `Week ${currentWeek}` },
-              { l: "Remaining", v: `${totalWeeks - currentWeek} weeks` },
+              { l: "Completed weeks", v: `${completedWeeks} / ${TOTAL_WEEKS}` },
+              { l: "Current week", v: `Week ${CURRENT_WEEK}` },
+              { l: "Overdue weeks", v: String(overdueWeeks.length) },
             ].map((r, i) => (
               <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 11, color: t.textDim }}>{r.l}</span>
