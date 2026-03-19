@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { LayoutDashboard, PenLine, Headphones, Mic, BookOpen, BookText, LetterText } from "lucide-react";
+import { LayoutDashboard, PenLine, Headphones, Mic, BookOpen, BookText, LetterText, LogOut } from "lucide-react";
 import WritingExercise from "./components/exercises/WritingExercise";
 import SpeakingExercise from "./components/exercises/SpeakingExercise";
 import VocabularyExercise from "./components/exercises/VocabularyExercise";
 import LearningExercise from "./components/exercises/LearningExercise";
 import ListeningExercise from "./components/exercises/ListeningExercise";
 import GrammarExercise from "./components/exercises/GrammarExercise";
+import LoginScreen, { isAuthenticated, logout } from "./components/LoginScreen";
 
 const INSTALL_DISMISS_KEY = "lingua-install-dismissed-at";
 const INSTALL_REMINDER_MS = 1000 * 60 * 60 * 24 * 7;
@@ -696,6 +697,7 @@ function useWindowWidth() {
 }
 
 export default function App() {
+  const [authed, setAuthed] = useState(() => isAuthenticated());
   const [active, setActive] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -705,6 +707,7 @@ export default function App() {
 
   const isMobile = width < 768;
   const t = isDark ? themes.dark : themes.light;
+
   const tr =
     "background 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease";
 
@@ -719,6 +722,16 @@ export default function App() {
       themeMeta.setAttribute("content", isDark ? "#0F0F0F" : "#F5F2EE");
     }
   }, [isDark]);
+
+  if (!authed) {
+    return (
+      <LoginScreen
+        t={t}
+        isMobile={isMobile}
+        onLogin={() => setAuthed(true)}
+      />
+    );
+  }
 
   const mainPad = isMobile
     ? "20px 16px"
@@ -965,7 +978,7 @@ export default function App() {
             >
               M
             </div>
-            <div>
+            <div style={{ flex: 1 }}>
               <div style={{ fontSize: 13, fontWeight: 500, color: t.text }}>
                 Miguel
               </div>
@@ -979,6 +992,28 @@ export default function App() {
                 Level B1
               </div>
             </div>
+            <button
+              onClick={() => {
+                logout();
+                setAuthed(false);
+                setActive("dashboard");
+              }}
+              title="Sign out"
+              style={{
+                background: "none",
+                border: "none",
+                color: t.textDim,
+                cursor: "pointer",
+                padding: 4,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 6,
+                transition: "color 0.2s ease",
+              }}
+            >
+              <LogOut size={14} />
+            </button>
           </div>
         )}
       </div>
