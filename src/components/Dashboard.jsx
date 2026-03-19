@@ -38,8 +38,8 @@ export default function Dashboard({ onSelect }) {
     <div className={styles.page}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <span className={styles.logo}>Lingua</span>
-          <p className={styles.tagline}>Your English learning companion</p>
+          <span className={styles.logo}>Expertise</span>
+          <p className={styles.tagline}>by Exchange</p>
         </div>
         <div className={styles.divider} />
         <div className={styles.intro}>

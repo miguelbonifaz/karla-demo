@@ -6,8 +6,8 @@
   <circle cx="361" cy="360" r="24" fill="#F7F1EB" fill-opacity="0.9"/>
   <defs>
     <linearGradient id="paint0_linear" x1="96" y1="88" x2="420" y2="440" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E8553A"/>
-      <stop offset="1" stop-color="#F4845F"/>
+      <stop stop-color="#1B4F72"/>
+      <stop offset="1" stop-color="#2EC4B6"/>
     </linearGradient>
   </defs>
 </svg>

@@ -15,9 +15,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'Lingua',
-        short_name: 'Lingua',
-        description: 'Practice writing, listening, speaking, vocabulary, reading, and grammar in English.',
+        name: 'Expertise by Exchange',
+        short_name: 'Expertise',
+        description: 'Expertise by Exchange — Practice writing, listening, speaking, vocabulary, reading, and grammar in English.',
         start_url: '/',
         scope: '/',
         display: 'standalone',

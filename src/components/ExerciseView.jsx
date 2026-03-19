@@ -45,7 +45,7 @@ export default function ExerciseView({ section, onBack }) {
           <button className={styles.back} onClick={onBack}>
             ← Back
           </button>
-          <span className={styles.logo}>Lingua</span>
+          <span className={styles.logo}>Expertise</span>
         </div>
         <div className={styles.divider} />
         <div className={styles.titleRow}>
